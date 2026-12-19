@@ -1,0 +1,59 @@
+/* ==========================================
+   Hypr-Christmas Rofi Theme (Frosted Sidebar)
+   ========================================== */
+
+* {
+    font: "JetBrains Mono 14";
+    background-color: rgba(67, 41, 31, 0.60); /* Bark Brown 60% opacity */
+    text-color: #f4f0bb; /* Cream/Gold */
+    border-color: #226f54; /* Pine Green */
+    selected-color: #da2c38; /* Candy Red */
+}
+
+window {
+    location: west; /* Slides in from the left side */
+    width: 400px;
+    height: 100%;
+    padding: 30px;
+    border-radius: 0 20px 20px 0; /* Rounded right corners only */
+    border: 2px solid;
+    /* Optional: Add a subtle drop shadow if your Rofi version supports it */
+    /* box-shadow: 5px 0 15px rgba(0,0,0,0.3); */
+}
+
+inputbar {
+    padding: 15px;
+    border-radius: 12px;
+    background-color: rgba(34, 111, 84, 0.4); /* Pine Green tint */
+    margin-bottom: 20px;
+    text-color: #f4f0bb;
+    placeholder-color: #87c38f; /* Sage for placeholder text */
+}
+
+textbox {
+    padding: 10px;
+}
+
+listview {
+    lines: 12;
+    columns: 1;
+    fixed-height: true;
+}
+
+element {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    text-color: #f4f0bb;
+}
+
+element selected {
+    background-color: #da2c38; /* Candy Red highlight */
+    text-color: #f4f0bb;
+    font-weight: bold;
+}
+
+element-icon {
+    size: 24px;
+    margin-right: 15px;
+}
