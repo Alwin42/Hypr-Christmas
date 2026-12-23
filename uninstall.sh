@@ -1,46 +1,20 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
+HYPR="$HOME/.config/hypr"
+BK="$(ls -td "$HOME/.config/hypr-Christmas-backup-"* 2>/dev/null | head -1)"
+[ -n "$BK" ] || { echo "❌ No backup found."; exit 1; }
+echo "📦 Restoring from $BK"
 
-# ==========================================
-# Hypr-Christmas Uninstaller (The Grinch)
-# ==========================================
+rm -f "$HYPR/conf/decorations/christmas.lua" "$HYPR/conf/animations/christmas.lua"
 
-echo "🎃 Restoring your normal desktop..."
+if [ -f "$BK/decoration.lua" ]; then cp -a "$BK/decoration.lua" "$HYPR/conf/decoration.lua"
+else sed -i 's/local name = ".*"/local name = "default.lua"/' "$HYPR/conf/decoration.lua"; fi
+if [ -f "$BK/animation.lua" ]; then cp -a "$BK/animation.lua" "$HYPR/conf/animation.lua"
+else sed -i 's/local name = ".*"/local name = "animations-dynamic.lua"/' "$HYPR/conf/animation.lua"; fi
 
-# Find the latest backup directory
-BACKUP_DIR=$(ls -td "$HOME/.config/hypr-Christmas-backup-"* 2>/dev/null | head -1)
+if [ -f "$BK/custom.lua" ]; then cp -a "$BK/custom.lua" "$HYPR/custom.lua"; else rm -f "$HYPR/custom.lua"; fi
+if [ -f "$BK/kitty.conf" ]; then mkdir -p "$HOME/.config/kitty"; cp -a "$BK/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+else rm -f "$HOME/.config/kitty/kitty.conf"; fi
 
-if [ -z "$BACKUP_DIR" ]; then
-    echo "❌ No backup found! Cannot safely uninstall."
-    exit 1
-fi
-
-echo "📦 Restoring from backup: $BACKUP_DIR"
-
-# Restore Hyprland
-[ -f "$BACKUP_DIR/custom.conf" ] && cp -a "$BACKUP_DIR/custom.conf" "$HOME/.config/hypr/conf/custom.conf" || rm -f "$HOME/.config/hypr/conf/custom.conf"
-
-# Restore Waybar
-[ -f "$BACKUP_DIR/config.jsonc" ] && cp -a "$BACKUP_DIR/config.jsonc" "$HOME/.config/waybar/config.jsonc"
-[ -f "$BACKUP_DIR/style.css" ] && cp -a "$BACKUP_DIR/style.css" "$HOME/.config/waybar/style.css"
-rm -rf "$HOME/.config/waybar/themes/christmas"
-
-# Restore Rofi
-[ -f "$BACKUP_DIR/launcher.rasi" ] && cp -a "$BACKUP_DIR/launcher.rasi" "$HOME/.config/rofi/launcher.rasi" || rm -f "$HOME/.config/rofi/launcher.rasi"
-
-# Restore Hyprlock
-[ -f "$BACKUP_DIR/hyprlock.conf" ] && cp -a "$BACKUP_DIR/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf" || rm -f "$HOME/.config/hypr/hyprlock.conf"
-
-# Restore Kitty
-[ -f "$BACKUP_DIR/kitty.conf" ] && cp -a "$BACKUP_DIR/kitty.conf" "$HOME/.config/kitty/kitty.conf" || rm -f "$HOME/.config/kitty/kitty.conf"
-
-# Restore ML4W Settings
-[ -f "$BACKUP_DIR/waybar-style.sh" ] && cp -a "$BACKUP_DIR/waybar-style.sh" "$HOME/.config/ml4w/settings/waybar-style.sh"
-[ -f "$BACKUP_DIR/wallpaper.sh" ] && cp -a "$BACKUP_DIR/wallpaper.sh" "$HOME/.config/ml4w/settings/wallpaper.sh"
-
-# Reload Waybar
-echo "🔄 Reloading Waybar..."
-killall waybar || true
-waybar &
-
-echo ""
-echo "🎃 Your desktop is back to normal. Merry Un-Christmas!"
+hyprctl reload || true
+echo "🎃 Reverted to your original ML4W look."

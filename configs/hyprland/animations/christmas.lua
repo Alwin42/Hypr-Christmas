@@ -1,0 +1,10 @@
+-- name: "Christmas Jelly"
+hl.config({ animations = { enabled = true } })
+hl.curve("xmasJelly",  { type = "bezier", points = { {0.34, 1.4}, {0.64, 1.0} } })
+hl.curve("xmasSmooth", { type = "bezier", points = { {0.25, 0.1}, {0.25, 1.0} } })
+hl.animation({ leaf = "windows",     enabled = true, speed = 5, bezier = "xmasJelly",  style = "popin 80%" })
+hl.animation({ leaf = "windowsIn",   enabled = true, speed = 5, bezier = "xmasJelly",  style = "popin 80%" })
+hl.animation({ leaf = "windowsOut",  enabled = true, speed = 4, bezier = "xmasSmooth", style = "popin 80%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "xmasSmooth", style = "slide" })
+hl.animation({ leaf = "fade",        enabled = true, speed = 5, bezier = "xmasSmooth" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 5, bezier = "xmasJelly",  style = "slidefadevert 20%" })
